@@ -24,8 +24,8 @@ button{cursor:pointer}
 .app{max-width:560px;min-height:100svh;margin:auto;padding:0 16px calc(30px + env(safe-area-inset-bottom))}
 .splash{position:fixed;inset:0;z-index:20;background:#061124;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .splash-art{position:relative;width:min(100vw,66.67svh);max-height:100svh}
-.splash img{width:100%;height:auto;max-height:100svh;object-fit:contain;display:block}
-.splash .start-hit{position:absolute;left:9%;right:9%;top:73.5%;height:10%;border:0;background:transparent;border-radius:18px}
+.splash img{width:100%;height:auto;max-height:100svh;object-fit:contain;display:block;pointer-events:none}
+.splash .start-hit{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:transparent;border-radius:0;z-index:2;touch-action:manipulation}
 .splash .skip{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;background:#0b1730cc;color:#fff;border:1px solid #ffffff44;border-radius:20px;padding:8px 13px;font-size:12px}
 .hidden{display:none!important}
 header{padding:22px 2px 12px}
