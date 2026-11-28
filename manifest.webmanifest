@@ -1,0 +1,10 @@
+{
+  "name": "DAD CHALLENGE",
+  "short_name": "DAD CHALLENGE",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#081326",
+  "theme_color": "#101b35",
+  "lang": "ja",
+  "icons": []
+}

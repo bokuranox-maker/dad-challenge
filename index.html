@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101b35">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DAD CHALLENGE">
+<link rel="manifest" href="manifest.webmanifest">
+<title>DAD CHALLENGE</title>
+<style>
+:root{
+ --bg:#081326;--navy:#101b35;--panel:#152542;--panel2:#1b2d4b;--ink:#f5f7fb;
+ --muted:#aebbd0;--red:#c62828;--red2:#ef4444;--blue:#2474c6;--gold:#d9a52e;
+ --line:#304360;--green:#36b37e;--shadow:0 14px 34px #0006;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% -20%,#203b69 0,#081326 55%);color:var(--ink);
+ font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+.app{max-width:560px;min-height:100svh;margin:auto;padding:0 16px calc(30px + env(safe-area-inset-bottom))}
+.splash{position:fixed;inset:0;z-index:20;background:#061124;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.splash-art{position:relative;width:min(100vw,66.67svh);max-height:100svh}
+.splash img{width:100%;height:auto;max-height:100svh;object-fit:contain;display:block}
+.splash .start-hit{position:absolute;left:9%;right:9%;top:73.5%;height:10%;border:0;background:transparent;border-radius:18px}
+.splash .skip{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;background:#0b1730cc;color:#fff;border:1px solid #ffffff44;border-radius:20px;padding:8px 13px;font-size:12px}
+.hidden{display:none!important}
+header{padding:22px 2px 12px}
+.brand{font-size:25px;font-weight:950;letter-spacing:.045em;text-shadow:0 2px 16px #2474c688}
+.kicker{font-size:10px;letter-spacing:.22em;color:#9db6d9;font-weight:800;margin-top:3px}
+.tagline{font-size:13px;color:#d8e1f0;margin-top:8px}
+.hero{background:linear-gradient(135deg,#182b4c,#101b35 65%,#311b32);border:1px solid #526987;border-radius:22px;padding:17px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:160px;height:160px;border:2px solid #ffffff12;border-radius:50%;right:-50px;top:-70px;box-shadow:0 0 0 18px #ffffff08,0 0 0 38px #ffffff05}
+.hero-top{display:flex;justify-content:space-between;gap:12px;align-items:center;position:relative;z-index:1}
+.hero-label{font-size:10px;letter-spacing:.18em;color:#c7d6ed;font-weight:800}
+.hero-score{font-size:30px;font-weight:950;color:var(--gold);font-variant-numeric:tabular-nums}
+.hero-score small{font-size:12px;color:#d5deeb;font-weight:600}
+.progress{height:11px;background:#081326;border-radius:99px;overflow:hidden;margin-top:10px;border:1px solid #ffffff22}
+.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),#f05a4f,var(--gold));border-radius:99px;transition:width .25s}
+.progress-meta{display:flex;justify-content:space-between;color:#b8c6dc;font-size:11px;margin-top:7px}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:22px 2px 10px}
+.section-head h2{font-size:17px;margin:0}
+.section-head span{font-size:11px;color:var(--muted)}
+.category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cat{border:1px solid var(--line);background:#142440;color:var(--ink);border-radius:15px;padding:12px 8px;text-align:left;min-height:91px;position:relative;overflow:hidden}
+.cat.active{border-color:var(--gold);box-shadow:0 0 0 1px #d9a52e55 inset;background:linear-gradient(145deg,#233b60,#152542)}
+.cat .num{font-size:9px;letter-spacing:.12em;color:#a9bbd5;font-weight:800}
+.cat .name{font-size:12px;font-weight:800;line-height:1.45;margin-top:7px}
+.cat .pts{font-size:17px;font-weight:950;color:var(--gold);margin-top:5px}
+.cat .pts small{font-size:9px;color:#c2cde0}
+.catbar{height:4px;border-radius:9px;background:#071326;margin-top:7px;overflow:hidden}
+.catbar i{display:block;height:100%;background:var(--gold);width:0}
+.panel{margin-top:13px;background:linear-gradient(150deg,#182b49,#111f39);border:1px solid var(--line);border-radius:19px;padding:15px;box-shadow:var(--shadow)}
+.panel-title{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.panel-title h3{font-size:16px;margin:0}
+.cap{font-size:11px;color:var(--gold);font-weight:800}
+.hint{font-size:11px;color:var(--muted);line-height:1.6;margin:8px 0 12px}
+.mission-list{display:grid;gap:8px}
+.mission{display:flex;align-items:center;gap:10px;width:100%;text-align:left;color:var(--ink);background:#0e1b32;border:1px solid #2b405f;border-radius:13px;padding:12px;min-height:58px}
+.mission:active{transform:scale(.99)}
+.mission.done{border-color:#2e9b75;background:#12362f}
+.mission.disabled{opacity:.4;cursor:not-allowed}
+.check{width:23px;height:23px;flex:0 0 23px;border-radius:7px;border:1px solid #7185a4;display:grid;place-items:center;color:white;font-size:14px}
+.done .check{background:var(--green);border-color:var(--green)}
+.mission-label{flex:1;font-size:13px;font-weight:700;line-height:1.4}
+.mission-pts{font-size:14px;color:var(--gold);font-weight:900;white-space:nowrap}
+.done .mission-pts{color:#80dfb7}
+.todaybar{display:flex;justify-content:space-between;align-items:center;margin:16px 2px 0}
+.todaybar label{font-size:12px;color:var(--muted)}
+.todaybar input{color:var(--ink);background:#142440;border:1px solid var(--line);border-radius:10px;padding:8px}
+.tabs{display:flex;gap:8px;margin-top:18px}
+.tab{flex:1;background:#12213b;color:#c5d1e3;border:1px solid var(--line);border-radius:12px;padding:10px 5px;font-size:12px;font-weight:750}
+.tab.active{background:linear-gradient(120deg,#a91e2b,#d53a35);border-color:#f06b61;color:#fff}
+.view{display:none}.view.active{display:block}
+.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:13px}
+.summary{background:#0e1b32;border:1px solid var(--line);border-radius:13px;padding:11px 9px}
+.summary b{display:block;color:var(--gold);font-size:20px}
+.summary span{font-size:10px;color:#bdc9da}
+.history-item{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #2b405f;padding:11px 0;font-size:12px}
+.history-item:last-child{border-bottom:0}
+.small-btn{border:1px solid var(--line);background:#162844;color:#eaf0fa;border-radius:10px;padding:9px 11px;font-size:12px}
+.danger{color:#ffb2b2;border-color:#8c4148}
+.footer{font-size:10px;color:#8495b1;line-height:1.7;padding:20px 4px}
+.complete{position:fixed;inset:0;z-index:30;background:radial-gradient(circle at 50% 40%,#4a3470,#101b35 65%,#071124);display:flex;align-items:center;justify-content:center;padding:22px}
+.complete-card{width:min(100%,480px);text-align:center;border:1px solid #f1c75a;border-radius:25px;padding:28px 20px;background:#101b35ed;box-shadow:0 0 60px #d9a52e44}
+.complete .big{font-size:32px;font-weight:1000;color:var(--gold);letter-spacing:.04em}
+.complete h2{font-size:22px;margin:12px 0}
+.complete p{color:#d6dfed;font-size:14px;line-height:1.8}
+.reward{margin:20px 0;padding:17px;border-radius:16px;background:linear-gradient(135deg,#9e1e2a,#d9a52e);font-weight:900;font-size:20px;color:#fff}
+@media(max-width:380px){.category-grid{gap:5px}.cat{padding:10px 6px}.cat .name{font-size:11px}.brand{font-size:22px}}
+</style>
+</head>
+<body>
+<div id="splash" class="splash">
+  <div class="splash-art"><img src="dad-challenge-splash.png" alt="DAD CHALLENGE 起動画面">
+  <button class="start-hit" id="start" aria-label="チャレンジスタート"></button></div>
+</div>
+<div id="complete" class="complete hidden">
+  <div class="complete-card">
+    <div class="big">MISSION COMPLETE!</div>
+    <div class="kicker">SPECIAL REWARD UNLOCKED</div>
+    <h2>家族にとって、一番のヒーローへ。</h2>
+    <p>100ポイント達成！<br>毎日の小さな行動、おつかれさま！</p>
+    <div class="reward">🎁 タンカの牛タンしゃぶしゃぶ！</div>
+    <p>家族との特別な時間を楽しんでね。</p>
+    <button class="small-btn" id="closeComplete">アプリに戻る</button>
+  </div>
+</div>
+<main class="app">
+<header>
+  <div class="brand">DAD CHALLENGE</div>
+  <div class="kicker">YOUR FAMILY HERO JOURNEY</div>
+  <div class="tagline">家族にとって、一番のヒーローになろう。</div>
+</header>
+<section class="hero">
+  <div class="hero-top"><div><div class="hero-label">YOUR TOTAL SCORE</div><div style="font-size:12px;color:#c5d2e5;margin-top:4px">今日までの累計チャレンジ</div></div><div class="hero-score"><span id="grandTotal">0</span><small> / 100 PT</small></div></div>
+  <div class="progress"><i id="grandBar"></i></div>
+  <div class="progress-meta"><span id="remaining">あと100ポイント</span><span id="grandPct">0%</span></div>
+</section>
+<div class="todaybar"><label for="date">ミッション日付</label><input type="date" id="date"></div>
+<div class="section-head"><h2>MISSION CATEGORIES</h2><span>カテゴリーごとに上限あり</span></div>
+<div class="category-grid" id="categories"></div>
+<section class="panel">
+  <div class="panel-title"><h3 id="missionTitle">01 家事への貢献</h3><span class="cap" id="missionCap">0 / 30 PT</span></div>
+  <p class="hint">できたミッションをタップしてチェック！同じミッションは1日1回まで。</p>
+  <div class="mission-list" id="missionList"></div>
+</section>
+<nav class="tabs">
+  <button class="tab active" data-view="today">今日のミッション</button>
+  <button class="tab" data-view="progress">達成状況</button>
+  <button class="tab" data-view="backup">設定・バックアップ</button>
+</nav>
+<section class="view active" id="today"></section>
+<section class="view" id="progress">
+  <div class="panel">
+    <div class="panel-title"><h3>累計ポイント</h3><span class="cap">GOAL 100 PT</span></div>
+    <div class="summary-grid" id="categoryTotals"></div>
+    <div class="history-item"><strong>合計ポイント</strong><strong id="progressTotal">0 / 100 PT</strong></div>
+    <div class="history-item"><strong>達成まで</strong><strong id="progressLeft">あと100 PT</strong></div>
+  </div>
+  <div class="panel"><h3 style="font-size:15px;margin:0 0 8px">最近のチャレンジ</h3><div id="history"></div></div>
+</section>
+<section class="view" id="backup">
+  <div class="panel">
+    <h3 style="font-size:15px;margin:0 0 8px">データの保存について</h3>
+    <p class="hint">記録はこのiPhoneのブラウザ内に保存されます。機種変更やSafariの履歴・Webサイトデータ消去に備えて、定期的にバックアップを書き出してください。</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="small-btn" id="export">バックアップを書き出す</button>
+      <label class="small-btn">バックアップを復元<input id="import" type="file" accept="application/json" hidden></label>
+    </div>
+  </div>
+  <div class="panel">
+    <h3 style="font-size:15px;margin:0 0 8px">ミッションのルール</h3>
+    <p class="hint">・各ミッションは同じ日に1回まで。<br>・家事30pt、育児30pt、妻への気遣い40ptがカテゴリー上限。<br>・100pt達成でシークレット報酬が解放されます。<br>・ポイントは行動の目安です。家族への思いやりを大切に。</p>
+    <button class="small-btn danger" id="reset">すべての記録をリセット</button>
+  </div>
+</section>
+<div class="footer">DAD CHALLENGE · 記録は端末内に保存されます。アプリを公開するには、Web上へのホスティングが別途必要です。</div>
+</main>
+<script>
+const CATS=[
+ {id:"house",name:"家事への貢献",short:"家事",cap:30,items:[
+  ["食器洗い・片付け",1],["ゴミ出し",1],["洗濯をする",2],["部屋の片付け・掃除",2],["買い物に行く",2],["食事を作る",3]
+ ]},
+ {id:"baby",name:"育児への貢献",short:"育児",cap:30,items:[
+  ["沐浴・お風呂",1],["着替えをする",1],["泣いたときに対応・あやす",2],["爪切り・保湿などのお手入れ",2],["赤ちゃん用品の準備・補充",2],["その他、育児への貢献",2],["寝かしつけ",3],["オムツ替え",3],["病院・健診に付き添う",3]
+ ]},
+ {id:"wife",name:"妻への気遣い",short:"妻への気遣い",cap:40,items:[
+  ["感謝の言葉を伝える",1],["飲み物や食べ物を用意する",1],["妻の話を聞く",2],["妻の好きなものを買ってくる",2],["夫婦でゆっくり会話する",2],["妻に自由時間を作る",3],["妻が喜ぶことを自分から行動する",3],["その他、妻への気遣い",2]
+ ]}
+];
+const $=s=>document.querySelector(s);
+const today=()=>new Date().toLocaleDateString("sv-SE");
+const STORE="dadChallenge_v1";
+let state=load();
+let selectedDate=today(),activeCat="house";
+function load(){try{return JSON.parse(localStorage.getItem(STORE))||{days:{}}}catch{return {days:{}}}}
+function save(){localStorage.setItem(STORE,JSON.stringify(state))}
+function day(d=selectedDate){if(!state.days[d])state.days[d]={done:[]};return state.days[d]}
+function allDone(){return Object.values(state.days).flatMap(x=>x.done||[])}
+function pointsForDone(done){let sums={house:0,baby:0,wife:0};for(const key of done){let [cat,idx]=key.split(":");let item=CATS.find(c=>c.id===cat)?.items[Number(idx)];if(item)sums[cat]+=item[1]}return sums}
+function totals(){let sums={house:0,baby:0,wife:0};for(const d of Object.values(state.days)){Object.assign(sums,add(sums,pointsForDone(d.done||[])))}return sums}
+function add(a,b){return {house:a.house+b.house,baby:a.baby+b.baby,wife:a.wife+b.wife}}
+function sum(s){return s.house+s.baby+s.wife}
+function catDoneToday(id){return pointsForDone(day().done)[id] || 0}
+function keyOf(cat,i){return cat+":"+i}
+function isDone(cat,i){return day().done.includes(keyOf(cat,i))}
+function canAdd(cat,pts){let t=totals()[cat];return t+pts<=CATS.find(c=>c.id===cat).cap}
+function render(){
+ const t=totals(),grand=Math.min(100,sum(t)),todayS=pointsForDone(day().done);
+ $("#grandTotal").textContent=grand;$("#grandBar").style.width=grand+"%";$("#grandPct").textContent=grand+"%";$("#remaining").textContent=grand>=100?"MISSION COMPLETE!":"あと"+(100-grand)+"ポイント";
+ $("#categories").innerHTML=CATS.map((c,i)=>{let p=t[c.id],todayP=todayS[c.id];return `<button class="cat ${activeCat===c.id?'active':''}" data-cat="${c.id}"><div class="num">0${i+1} / CATEGORY</div><div class="name">${c.name}</div><div class="pts">${p}<small> / ${c.cap} PT</small></div><div class="catbar"><i style="width:${Math.min(100,p/c.cap*100)}%"></i></div></button>`}).join("");
+ const c=CATS.find(x=>x.id===activeCat),current=t[activeCat],tod=todayS[activeCat];
+ $("#missionTitle").textContent=("0"+(CATS.indexOf(c)+1)).slice(-2)+" "+c.name;
+ $("#missionCap").textContent=current+" / "+c.cap+" PT";
+ $("#missionList").innerHTML=c.items.map(([label,pts],i)=>{let done=isDone(c.id,i),blocked=!done&&(current+pts>c.cap||grand>=100);return `<button class="mission ${done?'done':''} ${blocked?'disabled':''}" data-item="${i}" ${blocked?'disabled':''}><span class="check">${done?'✓':''}</span><span class="mission-label">${label}</span><span class="mission-pts">+${pts} PT</span></button>`}).join("");
+ renderProgress(t,grand);
+ if(grand>=100 && !state.rewardShown){state.rewardShown=true;save();$("#complete").classList.remove("hidden")}
+}
+function renderProgress(t,grand){
+ $("#categoryTotals").innerHTML=CATS.map(c=>`<div class="summary"><b>${t[c.id]} / ${c.cap}</b><span>${c.name}</span></div>`).join("");
+ $("#progressTotal").textContent=grand+" / 100 PT";$("#progressLeft").textContent=grand>=100?"達成！":"あと"+(100-grand)+" PT";
+ let dates=Object.keys(state.days).sort().reverse().filter(d=>(state.days[d].done||[]).length);
+ $("#history").innerHTML=dates.length?dates.slice(0,14).map(d=>{let s=pointsForDone(state.days[d].done);return `<div class="history-item"><span>${d}</span><strong>${sum(s)} PT</strong></div>`}).join(""):'<div class="hint">まだ記録がありません。</div>';
+}
+$("#categories").addEventListener("click",e=>{let b=e.target.closest("[data-cat]");if(!b)return;activeCat=b.dataset.cat;render()});
+$("#missionList").addEventListener("click",e=>{let b=e.target.closest("[data-item]");if(!b)return;let i=Number(b.dataset.item),c=CATS.find(x=>x.id===activeCat);if(isDone(activeCat,i))return;let p=c.items[i][1];if(!canAdd(activeCat,p)||sum(totals())>=100)return;day().done.push(keyOf(activeCat,i));save();render()});
+$("#date").value=selectedDate;
+$("#date").addEventListener("change",e=>{selectedDate=e.target.value||today();render()});
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===b.dataset.view));if(b.dataset.view==="progress")render()}));
+$("#start").addEventListener("click",()=>{$("#splash").classList.add("hidden")});
+$("#closeComplete").addEventListener("click",()=>$("#complete").classList.add("hidden"));
+$("#export").addEventListener("click",()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="dad-challenge-backup-"+today()+".json";a.click();URL.revokeObjectURL(a.href)});
+$("#import").addEventListener("change",async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!x.days||typeof x.days!=="object")throw Error();if(!confirm("現在の記録をバックアップ内容で置き換えますか？"))return;state=x;save();render();alert("バックアップを復元しました。")}catch{alert("バックアップファイルを読み込めませんでした。")}e.target.value=""});
+$("#reset").addEventListener("click",()=>{if(!confirm("すべてのポイント記録を削除します。この操作は元に戻せません。"))return;state={days:{}};save();render();alert("記録をリセットしました。")});
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+render();
+</script>
+</body></html>
