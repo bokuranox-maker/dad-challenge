@@ -1,6 +1,6 @@
 Project description: Personal gift project — Created exclusively for a friend.
 
-DAD CHALLENGE v3.0 - LEVEL UP EDITION
+DAD CHALLENGE v3.0.3 - LEVEL UP EDITION
 
 内容
 - index.html: アプリ本体（11段階のレベル制ミッション）
@@ -13,6 +13,9 @@ DAD CHALLENGE v3.0 - LEVEL UP EDITION
 - LEVEL 1 / 10 / 20 / 30 / 40 / 50 / 60 / 70 / 80 / 90 / 100 の順に進みます。
 - 各レベルのミッションを1回達成して記録すると、次のレベルが解放されます。
 - レベルアップに合わせてヒーロー画像とキャッチコピーが変化します。
+- LEVEL 100達成時は縦長の最終報酬ポスターを表示します。
+- ミッション達成確認はアプリ内ダイアログで表示します。
+- 起動画面のスキップボタンはありません。
 - LEVEL 100達成でシークレット報酬が表示されます。
 
 試す方法

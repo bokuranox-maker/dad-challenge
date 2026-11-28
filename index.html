@@ -19,7 +19,6 @@ button,input{font:inherit}button{cursor:pointer}
 .splash-art{position:relative;width:min(100vw,66.67svh);max-height:100svh}
 .splash img{width:100%;height:auto;max-height:100svh;object-fit:contain;display:block;pointer-events:none}
 .splash .start-hit{position:absolute;left:8%;top:77%;width:84%;height:13%;border:0;background:transparent;z-index:2;touch-action:manipulation}
-.splash .skip{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;background:#0b1730cc;color:#fff;border:1px solid #ffffff44;border-radius:20px;padding:8px 13px;font-size:12px}
 .hidden{display:none!important}
 header{padding:22px 2px 12px}.brand{font-size:25px;font-weight:950;letter-spacing:.045em;text-shadow:0 2px 16px #2474c688}
 .kicker{font-size:10px;letter-spacing:.22em;color:#9db6d9;font-weight:800;margin-top:3px}
@@ -54,6 +53,11 @@ header{padding:22px 2px 12px}.brand{font-size:25px;font-weight:950;letter-spacin
 .complete{flex-direction:column;gap:10px}
 .completion-poster{display:block;width:min(100%,1000px);max-height:calc(100svh - 62px);height:auto;object-fit:contain;border-radius:10px;box-shadow:0 12px 45px #0009}
 .completion-close{border:1px solid #d9b34f;background:#101b35;color:#fff;border-radius:20px;padding:8px 18px;font-size:12px}
+.confirm-overlay{position:fixed;inset:0;z-index:25;background:#020817d9;display:flex;align-items:center;justify-content:center;padding:22px}
+.confirm-card{width:min(100%,420px);padding:22px;border-radius:20px;border:1px solid #d9b34f;background:linear-gradient(145deg,#1b3154,#101b35);box-shadow:0 18px 50px #000a;text-align:center}
+.confirm-kicker{font-size:10px;letter-spacing:.18em;color:#e2b448;font-weight:900}.confirm-card h2{margin:10px 0;font-size:21px}.confirm-card p{color:#d6dfed;font-size:14px;line-height:1.7;margin:0 0 18px}.confirm-actions{display:flex;gap:10px;align-items:center}.confirm-actions button{flex:1}.confirm-actions .complete-btn{font-size:13px;padding:12px 8px}
+.completion-poster{width:min(100%,720px);max-height:calc(100svh - 62px);height:auto;object-fit:contain}
+
 .complete .big{font-size:30px;font-weight:1000;color:var(--gold);letter-spacing:.04em}
 .complete h2{font-size:22px;margin:12px 0}.complete p{color:#d6dfed;font-size:14px;line-height:1.8}
 .reward{margin:20px 0;padding:17px;border-radius:16px;background:linear-gradient(135deg,#9e1e2a,#d9a52e);font-weight:900;font-size:20px;color:#fff}
@@ -65,9 +69,11 @@ header{padding:22px 2px 12px}.brand{font-size:25px;font-weight:950;letter-spacin
 <div id="splash" class="splash">
   <div class="splash-art"><img src="dad-challenge-splash.png" alt="DAD CHALLENGE 起動画面">
   <button class="start-hit" id="start" type="button" aria-label="チャレンジスタート"></button></div>
-  <button class="skip" id="skip" type="button">スキップ</button>
 </div>
 
+<div id="levelConfirm" class="confirm-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="confirm-card"><div class="confirm-kicker">LEVEL UP CHALLENGE</div><h2 id="confirmTitle">ミッション達成！</h2><p id="confirmMessage">このミッションを達成した？</p><div class="confirm-actions"><button id="cancelLevel" class="small-btn" type="button">まだ</button><button id="acceptLevel" class="complete-btn" type="button">達成してレベルアップ！</button></div></div>
+</div>
 <div id="complete" class="complete hidden">
   <img class="completion-poster" src="dad-challenge-complete.png" alt="LEVEL 100達成！家族のヒーロー、スペシャル報酬解禁">
   <button class="completion-close" id="closeComplete" type="button">アプリに戻る</button>
@@ -165,16 +171,25 @@ function render(){
  $("#history").innerHTML=history.length?history.map(r=>`<div class="history-row"><span>LEVEL ${r.level} · ${r.task}</span><strong>${r.date}</strong></div>`).join(""):'まだミッションの記録はありません。';
  if(finished&&!state.rewardShown){state.rewardShown=true;saveState();$("#complete").classList.remove("hidden");}
 }
+let pendingMission=null;
 function completeCurrent(){
  if(state.records.length>=MISSIONS.length)return;
  const m=MISSIONS[state.records.length];
- if(!confirm("「"+m.task+"」を達成した？\n記録すると次のレベルが解放されるよ。"))return;
- state.records.push({level:m.level,task:m.task,date:new Date().toLocaleDateString("ja-JP")});
- saveState();render();
+ pendingMission=m;
+ $("#confirmMessage").textContent="「"+m.task+"」を達成した？ 記録すると次のレベルが解放されるよ。";
+ $("#levelConfirm").classList.remove("hidden");
 }
+function closeLevelConfirm(){pendingMission=null;$("#levelConfirm").classList.add("hidden");}
+$("#cancelLevel").addEventListener("click",closeLevelConfirm);
+$("#acceptLevel").addEventListener("click",()=>{
+ if(!pendingMission)return;
+ const m=pendingMission;
+ state.records.push({level:m.level,task:m.task,date:new Date().toLocaleDateString("ja-JP")});
+ saveState();closeLevelConfirm();render();
+});
 $("#completeMission").addEventListener("click",completeCurrent);
 const hideSplash=()=>$("#splash").classList.add("hidden");
-$("#start").addEventListener("click",hideSplash);$("#skip").addEventListener("click",hideSplash);
+$("#start").addEventListener("click",hideSplash);
 $("#start").addEventListener("touchend",e=>{e.preventDefault();hideSplash();},{passive:false});
 $("#closeComplete").addEventListener("click",()=>$("#complete").classList.add("hidden"));
 $("#export").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="dad-challenge-level-backup.json";a.click();URL.revokeObjectURL(a.href);});
