@@ -25,6 +25,7 @@ button{cursor:pointer}
 .splash{position:fixed;inset:0;z-index:20;background:#061124;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .splash-art{position:relative;width:min(100vw,66.67svh);max-height:100svh}
 .splash img{width:100%;height:auto;max-height:100svh;object-fit:contain;display:block;pointer-events:none}
+.splash-reward{position:absolute;left:4%;right:4%;bottom:2.2%;z-index:3;text-align:center;color:#ffe39a;font-size:clamp(10px,2.8vw,14px);font-weight:900;letter-spacing:.04em;text-shadow:0 2px 8px #000,0 0 8px #000;padding:4px 2px;pointer-events:none}
 .splash .start-hit{position:absolute;left:8%;top:77%;width:84%;height:13%;display:block;margin:0;border:0;padding:0;background:transparent;border-radius:12px;z-index:2;touch-action:manipulation;-webkit-appearance:none;appearance:none;pointer-events:auto}
 .splash .skip{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;background:#0b1730cc;color:#fff;border:1px solid #ffffff44;border-radius:20px;padding:8px 13px;font-size:12px}
 .hidden{display:none!important}
@@ -32,6 +33,7 @@ header{padding:22px 2px 12px}
 .brand{font-size:25px;font-weight:950;letter-spacing:.045em;text-shadow:0 2px 16px #2474c688}
 .kicker{font-size:10px;letter-spacing:.22em;color:#9db6d9;font-weight:800;margin-top:3px}
 .tagline{font-size:13px;color:#d8e1f0;margin-top:8px}
+.reward-banner{margin:10px 0 2px;padding:9px 10px;text-align:center;border:1px solid #9b7629;border-radius:10px;background:linear-gradient(100deg,#392713,#62451a,#392713);color:#ffe39a;font-size:12px;font-weight:850;letter-spacing:.02em;box-shadow:0 4px 14px #0005}
 .hero{background:linear-gradient(135deg,#182b4c,#101b35 65%,#311b32);border:1px solid #526987;border-radius:22px;padding:17px;box-shadow:var(--shadow);position:relative;overflow:hidden}
 .hero:after{content:"";position:absolute;width:160px;height:160px;border:2px solid #ffffff12;border-radius:50%;right:-50px;top:-70px;box-shadow:0 0 0 18px #ffffff08,0 0 0 38px #ffffff05}
 .hero-top{display:flex;justify-content:space-between;gap:12px;align-items:center;position:relative;z-index:1}
@@ -114,6 +116,7 @@ header{padding:22px 2px 12px}
   <div class="brand">DAD CHALLENGE</div>
   <div class="kicker">YOUR FAMILY HERO JOURNEY</div>
   <div class="tagline">家族にとって、一番のヒーローになろう。</div>
+  <div class="reward-banner">★ 100ポイント達成で豪華プレゼント解禁！ ★</div>
 </header>
 <section class="hero">
   <div class="hero-top"><div><div class="hero-label">YOUR TOTAL SCORE</div><div style="font-size:12px;color:#c5d2e5;margin-top:4px">今日までの累計チャレンジ</div></div><div class="hero-score"><span id="grandTotal">0</span><small> / 100 PT</small></div></div>
@@ -154,7 +157,7 @@ header{padding:22px 2px 12px}
   </div>
   <div class="panel">
     <h3 style="font-size:15px;margin:0 0 8px">ミッションのルール</h3>
-    <p class="hint">・各ミッションは同じ日に1回まで。<br>・家事30pt、育児30pt、妻への気遣い40ptがカテゴリー上限。<br>・100pt達成でシークレット報酬が解放されます。<br>・ポイントは行動の目安です。家族への思いやりを大切に。</p>
+    <p class="hint">・各ミッションは同じ日に1回まで。<br>・「基地防衛」30pt、「ベビーヒーロー」30pt、「パートナー」40ptがカテゴリー上限。<br>・100pt達成でシークレット報酬が解放されます。<br>・ポイントは行動の目安です。家族への思いやりを大切に。</p>
     <button class="small-btn danger" id="reset">すべての記録をリセット</button>
   </div>
 </section>
@@ -162,13 +165,13 @@ header{padding:22px 2px 12px}
 </main>
 <script>
 const CATS=[
- {id:"house",name:"家事への貢献",short:"家事",cap:30,items:[
+ {id:"house",name:"家事で家族を支えろ！",short:"家事",cap:30,items:[
   ["食器洗い・片付け",1],["ゴミ出し",1],["洗濯をする",2],["部屋の片付け・掃除",2],["買い物に行く",2],["食事を作る",3]
  ]},
- {id:"baby",name:"育児への貢献",short:"育児",cap:30,items:[
+ {id:"baby",name:"育児で赤ちゃんを守れ！",short:"育児",cap:30,items:[
   ["沐浴・お風呂",1],["着替えをする",1],["泣いたときに対応・あやす",2],["爪切り・保湿などのお手入れ",2],["赤ちゃん用品の準備・補充",2],["その他、育児への貢献",2],["寝かしつけ",3],["オムツ替え",3],["病院・健診に付き添う",3]
  ]},
- {id:"wife",name:"妻への気遣い",short:"妻への気遣い",cap:40,items:[
+ {id:"wife",name:"妻を笑顔にする気遣い！",short:"妻への気遣い",cap:40,items:[
   ["感謝の言葉を伝える",1],["飲み物や食べ物を用意する",1],["妻の話を聞く",2],["妻の好きなものを買ってくる",2],["夫婦でゆっくり会話する",2],["妻に自由時間を作る",3],["妻が喜ぶことを自分から行動する",3],["その他、妻への気遣い",2]
  ]}
 ];
@@ -210,7 +213,19 @@ $("#categories").addEventListener("click",e=>{let b=e.target.closest("[data-cat]
 $("#missionList").addEventListener("click",e=>{let b=e.target.closest("[data-item]");if(!b)return;let i=Number(b.dataset.item),c=CATS.find(x=>x.id===activeCat);if(isDone(activeCat,i))return;let p=c.items[i][1];if(!canAdd(activeCat,p)||sum(totals())>=100)return;day().done.push(keyOf(activeCat,i));save();render()});
 $("#date").value=selectedDate;
 $("#date").addEventListener("change",e=>{selectedDate=e.target.value||today();render()});
-document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===b.dataset.view));if(b.dataset.view==="progress")render()}));
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{
+ const target=b.dataset.view;
+ document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));
+ document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===target));
+ if(target==="progress")render();
+ if(target==="today"){
+   selectedDate=today();
+   $("#date").value=selectedDate;
+   activeCat="house";
+   render();
+   document.querySelector("#date").scrollIntoView({behavior:"smooth",block:"center"});
+ }
+}));
 const startSplash=()=>$("#splash").classList.add("hidden");
 $("#start").addEventListener("click",startSplash);
 $("#start").addEventListener("touchend",e=>{e.preventDefault();startSplash()},{passive:false});

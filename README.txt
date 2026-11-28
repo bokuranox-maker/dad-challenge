@@ -1,3 +1,5 @@
+Project description: Personal gift project — Created exclusively for a friend.
+
 DAD CHALLENGE - 第1版
 
 内容
