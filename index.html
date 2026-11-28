@@ -51,6 +51,9 @@ header{padding:22px 2px 12px}.brand{font-size:25px;font-weight:950;letter-spacin
 .footer{font-size:10px;color:#8495b1;line-height:1.7;padding:20px 4px}
 .complete{position:fixed;inset:0;z-index:30;background:radial-gradient(circle at 50% 40%,#4a3470,#101b35 65%,#071124);display:flex;align-items:center;justify-content:center;padding:22px;overflow:auto}
 .complete-card{width:min(100%,480px);text-align:center;border:1px solid #f1c75a;border-radius:25px;padding:28px 20px;background:#101b35ed;box-shadow:0 0 60px #d9a52e44}
+.complete{flex-direction:column;gap:10px}
+.completion-poster{display:block;width:min(100%,1000px);max-height:calc(100svh - 62px);height:auto;object-fit:contain;border-radius:10px;box-shadow:0 12px 45px #0009}
+.completion-close{border:1px solid #d9b34f;background:#101b35;color:#fff;border-radius:20px;padding:8px 18px;font-size:12px}
 .complete .big{font-size:30px;font-weight:1000;color:var(--gold);letter-spacing:.04em}
 .complete h2{font-size:22px;margin:12px 0}.complete p{color:#d6dfed;font-size:14px;line-height:1.8}
 .reward{margin:20px 0;padding:17px;border-radius:16px;background:linear-gradient(135deg,#9e1e2a,#d9a52e);font-weight:900;font-size:20px;color:#fff}
@@ -66,16 +69,8 @@ header{padding:22px 2px 12px}.brand{font-size:25px;font-weight:950;letter-spacin
 </div>
 
 <div id="complete" class="complete hidden">
-  <div class="complete-card">
-    <div class="big">MISSION COMPLETE!</div>
-    <div class="kicker">SPECIAL REWARD UNLOCKED</div>
-    <h2>家族にとって、一番のヒーローへ。</h2>
-    <p>LEVEL 100達成！<br>家族のために積み重ねた11の挑戦、本当におつかれさま！</p>
-    <div class="reward">🎁 タンカの牛タンしゃぶしゃぶ！</div>
-    <p>家族との特別な時間を楽しんでね。</p>
-    <p class="share-message">この画面をスクリーンショットしてシンゴに送ってね。</p>
-    <button class="small-btn" id="closeComplete">アプリに戻る</button>
-  </div>
+  <img class="completion-poster" src="dad-challenge-complete.png" alt="LEVEL 100達成！家族のヒーロー、スペシャル報酬解禁">
+  <button class="completion-close" id="closeComplete" type="button">アプリに戻る</button>
 </div>
 
 <main class="app">
@@ -123,7 +118,7 @@ header{padding:22px 2px 12px}.brand{font-size:25px;font-weight:950;letter-spacin
 const MISSIONS = [
  {level:1, name:"見習いヒーロー", task:"寝かしつけ 1回", desc:"赤ちゃんを安心させて、眠りにつくまで向き合おう。", catch:"小さな一歩が、ヒーローの始まり。"},
  {level:10, name:"お世話ヒーロー", task:"沐浴・お風呂 1回", desc:"赤ちゃんの様子を見ながら、やさしくお風呂に入れてあげよう。", catch:"赤ちゃんを守る手が、少しずつ強くなる。"},
- {level:20, name:"育児ヒーロー", task:"オムツ替え 1回", desc:"赤ちゃんが気持ちよく過ごせるように、丁寧にお世話しよう。", catch:"小さな命を守る。それが最初の勲章。"},
+ {level:20, name:"育児ヒーロー", task:"オムツ替え 3回", desc:"赤ちゃんが気持ちよく過ごせるように、丁寧にお世話しよう。", catch:"小さな命を守る。それが最初の勲章。"},
  {level:30, name:"サポートヒーロー", task:"赤ちゃんの着替え 1回", desc:"赤ちゃんの様子や室温に合わせて、気持ちよく着替えさせよう。", catch:"家族を支える力が、背中に宿り始める。"},
  {level:40, name:"ケアヒーロー", task:"泣いた赤ちゃんをあやす 1回", desc:"泣いている理由を考えながら、抱っこしたり声をかけたりしてみよう。", catch:"泣き声に向き合うたび、心も強くなる。"},
  {level:50, name:"家事ヒーロー", task:"食器洗い 1回", desc:"食後の食器を洗って、キッチンを気持ちよく整えよう。", catch:"家事も育児も、家族を守る大切な力。"},

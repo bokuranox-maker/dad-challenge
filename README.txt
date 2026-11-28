@@ -5,6 +5,7 @@ DAD CHALLENGE v3.0 - LEVEL UP EDITION
 内容
 - index.html: アプリ本体（11段階のレベル制ミッション）
 - dad-challenge-splash.png: 起動画面
+- dad-challenge-complete.png: LEVEL 100達成画面（最終報酬ポスター）
 - level_1.png ～ level_100.png: レベルごとのヒーロー画像11枚
 - manifest.webmanifest / sw.js: PWA設定・オフライン用キャッシュ
 
