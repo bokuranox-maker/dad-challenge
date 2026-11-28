@@ -25,7 +25,7 @@ button{cursor:pointer}
 .splash{position:fixed;inset:0;z-index:20;background:#061124;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .splash-art{position:relative;width:min(100vw,66.67svh);max-height:100svh}
 .splash img{width:100%;height:auto;max-height:100svh;object-fit:contain;display:block;pointer-events:none}
-.splash .start-hit{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:transparent;border-radius:0;z-index:2;touch-action:manipulation}
+.splash .start-hit{position:absolute;left:8%;top:77%;width:84%;height:13%;display:block;margin:0;border:0;padding:0;background:transparent;border-radius:12px;z-index:2;touch-action:manipulation;-webkit-appearance:none;appearance:none;pointer-events:auto}
 .splash .skip{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;background:#0b1730cc;color:#fff;border:1px solid #ffffff44;border-radius:20px;padding:8px 13px;font-size:12px}
 .hidden{display:none!important}
 header{padding:22px 2px 12px}
@@ -96,7 +96,7 @@ header{padding:22px 2px 12px}
 <body>
 <div id="splash" class="splash">
   <div class="splash-art"><img src="dad-challenge-splash.png" alt="DAD CHALLENGE 起動画面">
-  <button class="start-hit" id="start" aria-label="チャレンジスタート"></button></div>
+  <button class="start-hit" id="start" type="button" aria-label="チャレンジスタート"></button></div>
 </div>
 <div id="complete" class="complete hidden">
   <div class="complete-card">
@@ -211,7 +211,9 @@ $("#missionList").addEventListener("click",e=>{let b=e.target.closest("[data-ite
 $("#date").value=selectedDate;
 $("#date").addEventListener("change",e=>{selectedDate=e.target.value||today();render()});
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===b.dataset.view));if(b.dataset.view==="progress")render()}));
-$("#start").addEventListener("click",()=>{$("#splash").classList.add("hidden")});
+const startSplash=()=>$("#splash").classList.add("hidden");
+$("#start").addEventListener("click",startSplash);
+$("#start").addEventListener("touchend",e=>{e.preventDefault();startSplash()},{passive:false});
 $("#closeComplete").addEventListener("click",()=>$("#complete").classList.add("hidden"));
 $("#export").addEventListener("click",()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="dad-challenge-backup-"+today()+".json";a.click();URL.revokeObjectURL(a.href)});
 $("#import").addEventListener("change",async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!x.days||typeof x.days!=="object")throw Error();if(!confirm("現在の記録をバックアップ内容で置き換えますか？"))return;state=x;save();render();alert("バックアップを復元しました。")}catch{alert("バックアップファイルを読み込めませんでした。")}e.target.value=""});

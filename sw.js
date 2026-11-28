@@ -1,4 +1,4 @@
-const CACHE="dad-challenge-v1-1";
+const CACHE="dad-challenge-v1";
 const ASSETS=["./","./index.html","./manifest.webmanifest","./dad-challenge-splash.png"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS))));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k))))));
